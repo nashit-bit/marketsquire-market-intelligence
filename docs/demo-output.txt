@@ -1,0 +1,6 @@
+Upcoming event: demo-release | forecast=0.4 | previous=0.0
+Release: actual=0.0 | surprise=-0.4
+Market observation: fictional DEMO -0.80% | cause unconfirmed
+Evidence-aware research: Policy details are pending; market impact remains uncertain. ['E-news']
+Duplicate reminder admitted: False
+Further model attempt admitted: False

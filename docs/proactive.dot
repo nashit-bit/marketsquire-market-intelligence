@@ -1,0 +1,14 @@
+digraph G {
+  graph [bgcolor="#F7F8FA",rankdir=TB,pad=.28,nodesep=.4,ranksep=.4,label="PROACTIVE INTELLIGENCE  /  ALERT LIFECYCLE",labelloc=t,fontname="DejaVu Sans Bold",fontsize=18,fontcolor="#243449"];
+  node [shape=box,style="rounded,filled",color="#A8B5C2",fillcolor="#E0EAF2",fontname="DejaVu Sans",fontsize=11,margin=".19,.12",fontcolor="#243449"];
+  edge [color="#8495A5",arrowsize=.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=9];
+  {rank=same; Cal [label="Economic calendar"]; New [label="News & market observations"];}
+  Schedule [label="Schedule / actual validation\nIndependent of LLM budget"];
+  Screen [label="Relevance screening\nBudget & structured result",fillcolor="#F2E9D8"];
+  Analysis [label="Contextual analysis\nRelated evidence • uncertainty",fillcolor="#F2E9D8"];
+  Retain [label="No alert",fillcolor="#E4EDE4"];
+  Qual [label="Notification qualification\nRelevance • revision • duplicate checks",fillcolor="#E4EDE4"];
+  Delivery [label="Format & reserve delivery identity"];
+  {rank=same; Sent [label="Telegram confirmed receipt",fillcolor="#E4EDE4"]; Unknown [label="Uncertain outcome\nNo blind resend",fillcolor="#F6E5E1"];}
+  Cal -> Schedule; New -> Screen; Screen -> Analysis [label="qualifies"]; Screen -> Retain [label="retain / ignore"]; Schedule -> Qual; Analysis -> Qual; Qual -> Delivery; Delivery -> Sent; Delivery -> Unknown;
+}

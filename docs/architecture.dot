@@ -1,0 +1,15 @@
+digraph G {
+  graph [bgcolor="#F7F8FA",rankdir=TB,pad=.28,nodesep=.35,ranksep=.48,label="MARKETSQUIRE  /  SYSTEM ARCHITECTURE",labelloc=t,fontname="DejaVu Sans Bold",fontsize=18,fontcolor="#243449"];
+  node [shape=box,style="rounded,filled",color="#A8B5C2",fillcolor="#E0EAF2",fontname="DejaVu Sans",fontsize=11,margin=".18,.12",fontcolor="#243449"];
+  edge [color="#8495A5",arrowsize=.75,penwidth=1.3];
+  {rank=same; News [label="News API\nReports"]; Calendar [label="Economic calendar API\nSchedules & releases"]; Prices [label="Market data API\nPrices & observations"];}
+  Collect [label="Independent collectors\nNormalise • timestamp • monitor ingestion"];
+  Store [label="SQLite evidence store\nEvent & narrative memory • delivery state",fillcolor="#E4EDE4"];
+  {rank=same; Intelligence [label="Proactive intelligence\nScreen • analyse • qualify",fillcolor="#F2E9D8"]; Research [label="Interactive research\nBounded tools • cited evidence",fillcolor="#F2E9D8"];}
+  LLM [label="LLM API\nStructured outputs & interpretation",fillcolor="#EDE6F3"];
+  Telegram [label="Telegram Bot API\nAlerts • text and voice questions",fillcolor="#E4EDE4"];
+  Ops [label="Supervision & health records",fillcolor="#F6E5E1"];
+  News -> Collect; Calendar -> Collect; Prices -> Collect; Collect -> Store; Store -> Intelligence; Store -> Research;
+  Intelligence -> LLM [dir=both]; Research -> LLM [dir=both];
+  Intelligence -> Telegram; Research -> Telegram [dir=both]; Ops -> Collect [style=dashed,constraint=false];
+}

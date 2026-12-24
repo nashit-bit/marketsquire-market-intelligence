@@ -1,0 +1,13 @@
+digraph G {
+  graph [bgcolor="#F7F8FA",rankdir=TB,pad=.28,nodesep=.37,ranksep=.4,label="INTERACTIVE RESEARCH  /  EVIDENCE-AWARE LLM",labelloc=t,fontname="DejaVu Sans Bold",fontsize=18,fontcolor="#243449"];
+  node [shape=box,style="rounded,filled",color="#A8B5C2",fillcolor="#E0EAF2",fontname="DejaVu Sans",fontsize=11,margin=".18,.12",fontcolor="#243449"];
+  edge [color="#8495A5",arrowsize=.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=9];
+  {rank=same; Text [label="Telegram text"]; Voice [label="Telegram voice"];}
+  Auth [label="Authorise sender"];
+  Input [label="Transcribe voice if needed\nNormalise question"];
+  Plan [label="LLM-directed research\nBounded tool calls",fillcolor="#F2E9D8"];
+  {rank=same; Local [label="Read-only stored evidence\nNews • calendar • candles",fillcolor="#E4EDE4"]; External [label="Optional external research\nDiscovery • markets • web",fillcolor="#E4EDE4"];}
+  Synthesis [label="Synthesis & evidence-reference checks\nDisclose missing or stale information",fillcolor="#F2E9D8"];
+  Reply [label="Telegram research response\nEvidence labels & limitations",fillcolor="#E4EDE4"];
+  Text -> Auth; Voice -> Auth; Auth -> Input; Input -> Plan; Plan -> Local; Plan -> External; Local -> Synthesis; External -> Synthesis; Synthesis -> Reply;
+}
