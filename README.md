@@ -80,6 +80,6 @@ The example uses three fictional API fixtures and a canned structured LLM respon
 
 MarketSquire is an **ongoing research and development project**. A locally operated prototype was tested; an unexpected stop, notification relevance, richer fundamental coverage, model-cost optimisation and continuous-operation reliability remain follow-up work. No production uptime, investment performance or real-time data guarantee is claimed.
 
-Portfolio: [TradeSquire Labs — MarketSquire](https://tradesquire-labs.royal-seal-7570.chatgpt.site/marketsquire/).
+Portfolio: [TradeSquire Labs — MarketSquire](https://tradesquire.ai/marketsquire/).
 
 Financial information and research tooling; not investment advice.
